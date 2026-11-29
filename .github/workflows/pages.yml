@@ -1,37 +1,24 @@
-name: Deploy EC Music Distribution to GitHub Pages
-
+name: Deploy EC Music Distribution
 on:
   push:
     branches: ["main"]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: pages
   cancel-in-progress: true
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Extract website package
-        run: |
-          base64 --decode source/EC-Music-Distribution.zip.b64 > /tmp/ec-music-site.zip
-          mkdir -p extracted dist
-          unzip -q /tmp/ec-music-site.zip -d extracted
-          cp -R extracted/EC-Music-Distribution/. dist/
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: .
   deploy:
     environment:
       name: github-pages
